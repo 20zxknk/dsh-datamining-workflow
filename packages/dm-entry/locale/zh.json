@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "规范化数据挖掘工作流入口",
+    "description": "添加 /dm-start 斜杠命令和「规范化数据挖掘」专用预设。命令在当前会话工作区读取或初始化 .dm-workflow/state.json，并明确要求 Agent 加载 dm-workflow Skill、仅处理当前阶段并调用 dm_submit_stage 验收；已有状态不覆盖。请在新会话选择该预设后使用；预设仅提供三种工作流工具、skill 加载器、当前平台的单次前台 shell 与阶段守卫，未挂载网页、文件编辑或委派工具。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

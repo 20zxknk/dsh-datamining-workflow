@@ -1,0 +1,24 @@
+{
+  "name": "@datamining-flow/dm-stage-guard",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Advisory per-step data-mining stage boundary context for DeepSeek Harness.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/20zxknk/dsh-datamining-workflow.git",
+    "directory": "packages/dm-stage-guard"
+  },
+  "homepage": "https://github.com/20zxknk/dsh-datamining-workflow/tree/main/packages/dm-stage-guard#readme",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  }
+}

@@ -1,0 +1,13 @@
+# Dependencies and local DSH runtime links
+node_modules/
+packages/*/node_modules/
+
+# Disposable browser/test state
+.chrome-test-profile/
+.test-home/
+
+# Local logs and editor noise
+*.err
+*.tmp
+.DS_Store
+Thumbs.db

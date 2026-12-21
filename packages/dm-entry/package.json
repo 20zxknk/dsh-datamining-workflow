@@ -1,0 +1,47 @@
+{
+  "name": "@datamining-flow/dm-entry",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Slash command and dedicated DSH agent preset for the normative six-stage data-mining workflow.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/20zxknk/dsh-datamining-workflow.git",
+    "directory": "packages/dm-entry"
+  },
+  "homepage": "https://github.com/20zxknk/dsh-datamining-workflow/tree/main/packages/dm-entry#readme",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "skills"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dependencies": {
+    "@datamining-flow/dm-stage-guard": "workspace:*",
+    "@datamining-flow/dm-workflow": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.4"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.4"
+  }
+}

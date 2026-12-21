@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <defs>
+    <linearGradient id="dm-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1424"/>
+      <stop offset="1" stop-color="#102536"/>
+    </linearGradient>
+    <linearGradient id="dm-rail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#334155" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#64748b" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#334155" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="637" height="297" rx="25" fill="url(#dm-bg)" stroke="#1e3a4f" stroke-width="3"/>
+  <circle cx="92" cy="52" r="92" fill="#2563eb" opacity="0.10"/>
+  <circle cx="552" cy="250" r="112" fill="#0d9488" opacity="0.10"/>
+  <line x1="72" y1="148" x2="568" y2="148" stroke="url(#dm-rail)" stroke-width="3"/>
+  <g fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m128 140 8 8-8 8"/>
+    <path d="m227 140 8 8-8 8"/>
+    <path d="m327 140 8 8-8 8"/>
+    <path d="m426 140 8 8-8 8"/>
+    <path d="m525 140 8 8-8 8"/>
+  </g>
+  <g fill="#15263a" stroke-width="2.4">
+    <rect x="40" y="114" width="64" height="68" rx="17" stroke="#60a5fa"/>
+    <rect x="139" y="114" width="64" height="68" rx="17" stroke="#22d3ee"/>
+    <rect x="238" y="114" width="64" height="68" rx="17" stroke="#2dd4bf"/>
+    <rect x="338" y="114" width="64" height="68" rx="17" stroke="#a78bfa"/>
+    <rect x="437" y="114" width="64" height="68" rx="17" stroke="#fbbf24"/>
+    <rect x="536" y="114" width="64" height="68" rx="17" stroke="#34d399"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="72" cy="148" r="15" stroke="#60a5fa" stroke-width="3.2"/>
+    <circle cx="72" cy="148" r="7.5" stroke="#93c5fd" stroke-width="2.8"/>
+    <circle cx="72" cy="148" r="2.3" fill="#60a5fa"/>
+    <circle cx="168.5" cy="144.5" r="11.8" stroke="#22d3ee" stroke-width="3.2"/>
+    <path d="m177.3 153.3 7.9 7.9" stroke="#67e8f9" stroke-width="3.4"/>
+    <path d="M163 149.5v-3.5M168.5 149.5v-8M174 149.5v-5.5" stroke="#a5f3fc" stroke-width="2.4"/>
+    <path d="M255 137.5h31M255 148h31M255 158.5h31" stroke="#2dd4bf" stroke-width="2.8"/>
+    <circle cx="263.5" cy="137.5" r="3.4" fill="#115e59" stroke="#5eead4" stroke-width="2.2"/>
+    <circle cx="281" cy="148" r="3.4" fill="#115e59" stroke="#5eead4" stroke-width="2.2"/>
+    <circle cx="270.5" cy="158.5" r="3.4" fill="#115e59" stroke="#5eead4" stroke-width="2.2"/>
+    <rect x="353" y="147" width="6" height="15" rx="2.5" fill="#a78bfa"/>
+    <rect x="362" y="139" width="6" height="23" rx="2.5" fill="#a78bfa"/>
+    <rect x="371" y="131" width="6" height="31" rx="2.5" fill="#c4b5fd"/>
+    <rect x="380" y="123" width="6" height="39" rx="2.5" fill="#c4b5fd"/>
+    <circle cx="469" cy="148" r="15" stroke="#fbbf24" stroke-width="3.2"/>
+    <path d="m461 148.5 5.5 5.5 11-13" stroke="#fde68a" stroke-width="3.6"/>
+    <path d="M552 131h20l12 12v21h-32Z" stroke="#34d399" stroke-width="3.2"/>
+    <path d="M572 131v12h12" stroke="#6ee7b7" stroke-width="2.8"/>
+    <path d="M559 151h17M559 158h12" stroke="#6ee7b7" stroke-width="2.8"/>
+  </g>
+</svg>

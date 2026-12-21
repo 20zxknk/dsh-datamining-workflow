@@ -1,0 +1,23 @@
+{
+  "name": "dsh-datamining-workflow-suite",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Normative six-stage data-mining workflow for DeepSeek Harness: SKILL.md, state-machine tools, command and dedicated preset.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/20zxknk/dsh-datamining-workflow.git"
+  },
+  "homepage": "https://github.com/20zxknk/dsh-datamining-workflow#readme",
+  "packageManager": "pnpm@11.28.5",
+  "scripts": {
+    "test": "node --test scripts/test-dm-workflow.mjs scripts/test-dm-entry.mjs scripts/test-dm-stage-guard.mjs",
+    "test:workflow": "node scripts/test-dm-workflow.mjs",
+    "test:entry": "node scripts/test-dm-entry.mjs",
+    "test:guard": "node scripts/test-dm-stage-guard.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Data-mining workflow entry",
+    "description": "Adds the /dm-start slash command and a dedicated data-mining preset. The command reads or initializes .dm-workflow/state.json in the session workspace, then instructs the Agent to load the dm-workflow Skill, work only on the current stage, and submit artifacts through dm_submit_stage without overwriting existing state. Select the preset for a new session. It exposes only three workflow tools, the skill loader, one foreground shell for the current platform, and a stage guard; web, file-editing, and delegation tools are omitted.",
+    "detail": "docs/DETAIL.md"
+  }
+}

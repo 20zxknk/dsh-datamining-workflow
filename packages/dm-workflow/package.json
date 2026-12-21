@@ -1,0 +1,29 @@
+{
+  "name": "@datamining-flow/dm-workflow",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Persistent six-stage data-mining workflow state machine and three DSH tools.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/20zxknk/dsh-datamining-workflow.git",
+    "directory": "packages/dm-workflow"
+  },
+  "homepage": "https://github.com/20zxknk/dsh-datamining-workflow/tree/main/packages/dm-workflow#readme",
+  "files": [
+    "engine.js",
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./index.js": "./index.js"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4"
+  }
+}

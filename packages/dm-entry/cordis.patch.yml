@@ -1,0 +1,50 @@
+# dm-entry bundle: one Host command producer and one dedicated Agent preset.
+# The command is global because it must initialize state before any model turn;
+# the preset contains only the model-facing capabilities needed by the workflow.
+- insert:
+    - id: dm-start
+      name: '@datamining-flow/dm-entry'
+
+    - id: preset-data-mining
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: data-mining
+        name: 规范化数据挖掘
+        description: 六阶段规范化数据挖掘（goal → eda → preparation → modeling → evaluation → delivery）：仅提供 dm-workflow 状态机与验收工具、skill 加载器、当前平台 shell 与阶段守卫。
+        order: 0
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                你是规范化数据挖掘 Agent。你的工作必须遵守 dm-workflow Skill 和六阶段状态机：goal → eda → preparation → modeling → evaluation → delivery。
+
+                每次开始、恢复或进入新阶段时，先调用 skill 工具加载 dm-workflow，再调用 dm_get_status 读取当前项目的权威状态。一次只处理 currentStage 指向的阶段；不跳步、不回退、不提前执行后续阶段。不得手工修改、删除或伪造 .dm-workflow/state.json，也不得绕过 dm_submit_stage 的工件验收直接调用内部引擎推进。
+
+                使用当前预设提供的 shell 工具（Windows 为 pwsh，其他平台为 bash）真实运行 Python、统计、预处理、训练或评估命令，将真实运行得到的证据和工件写入工作区。不得编造指标、路径、输出或成功响应。完成后只用 dm_submit_stage 提交当前阶段；遇到 VALIDATION_FAILED 等结构化错误时，逐项修正当前阶段的工件并重试，不绕过校验，也不另报其他阶段。阶段被接受后再次读取状态；只有 delivery 被接受且状态为 completed，才可宣布流程完成。
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              # The dedicated preset exposes only the skill shipped with this bundle.
+              includeDefaultRoots: false
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@datamining-flow/dm-entry/package.json')), 'skills')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+            config:
+              # No job_output/job_kill tools are exposed; keep shell calls foreground-only.
+              enableRunInBackground: false
+              promoteOnTimeout: false
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+            config:
+              enableRunInBackground: false
+              promoteOnTimeout: false
+          - id: dm-workflow
+            name: '@datamining-flow/dm-workflow'
+          - id: dm-stage-guard
+            name: '@datamining-flow/dm-stage-guard'
