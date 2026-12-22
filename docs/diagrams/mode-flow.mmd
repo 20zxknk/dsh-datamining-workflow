@@ -1,0 +1,43 @@
+---
+title: 流程图 · 规范化数据挖掘的启动与阶段闭环
+---
+flowchart TD
+  start([新建会话，选择「规范化数据挖掘」])
+  prompt["输入 /dm-start [项目标题]<br/>或直接描述数据挖掘任务"]
+  command["/dm-start · 全局命令<br/>解析会话工作区<br/>新项目创建状态，已有项目只读取"]
+  followup["agent.followup<br/>提交真实用户指令"]
+  guard["Agent Loop 进入新步骤<br/>dm-stage-guard · agent/pre-step<br/>只读状态并注入当前阶段边界"]
+  think["加载 dm-workflow Skill<br/>调用 dm_get_status<br/>明确当前阶段、工件与必做检查"]
+  work["只在当前阶段工作<br/>pwsh / bash 运行真实 Python、统计、训练<br/>写出工件与证据"]
+  submit["调用 dm_submit_stage(stage=当前阶段)"]
+  gate{"工具代码硬验收<br/>顺序 · 工件存在<br/>字段/类型/范围 · 路径安全"}
+  reject["返回结构化错误<br/>当前阶段与状态不推进"]
+  accept["accepted<br/>原子写回 state.json<br/>下一阶段变为 in_progress"]
+  check{"delivery 已接受？<br/>status = completed"}
+  done([完成并汇报交付])
+
+  start --> prompt
+  prompt -->|"/dm-start"| command
+  prompt -.->|"直接描述任务"| guard
+  command -->|新项目：创建状态<br/>已有项目：不覆盖| followup
+  followup --> guard
+  guard --> think --> work --> submit --> gate
+  gate -->|不通过| reject
+  reject -.->|"只修正当前阶段工件后重试"| work
+  gate -->|通过| accept
+  accept --> check
+  check -->|"否：下一轮处理新阶段"| guard
+  check -->|"是"| done
+
+  classDef entry fill:#eaf2ff,stroke:#5b7fbd,color:#132033;
+  classDef guard fill:#fff4de,stroke:#c8953a,color:#3d2c0a;
+  classDef work fill:#eaf7ef,stroke:#5c9d77,color:#173724;
+  classDef gate fill:#f1edff,stroke:#8467c7,color:#201535;
+  classDef reject fill:#fdecec,stroke:#c96b6b,color:#451b1b;
+  classDef done fill:#e7f6ee,stroke:#3d9a67,color:#153d25;
+  class start,prompt,command,followup entry;
+  class guard,think guard;
+  class work,submit work;
+  class gate,check gate;
+  class reject reject;
+  class accept,done done;

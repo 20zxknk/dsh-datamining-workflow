@@ -1,0 +1,54 @@
+---
+title: 模块图 · 「规范化数据挖掘」模式
+---
+flowchart TB
+  subgraph bundle["安装 Bundle · @datamining-flow/dm-entry"]
+    direction LR
+    patch["cordis.patch.yml<br/>Bundle 补丁"]
+    cmd["/dm-start<br/>全局 Host Command"]
+    assets["dm-workflow Skill<br/>SKILL.md + references"]
+    patch -->|注册全局命令| cmd
+  end
+
+  subgraph preset["Preset 作用域 · data-mining「规范化数据挖掘」"]
+    direction TB
+    persona["persona<br/>固定角色与行为约束"]
+    skillfs["skill-filesystem + tool-skill<br/>模型工具：skill<br/>仅暴露 dm-workflow Skill"]
+    shell["tool-pwsh / tool-bash<br/>模型工具：当前平台前台 Shell"]
+    flowtools["dm-workflow 插件<br/>dm_init_project · dm_get_status · dm_submit_stage"]
+    guard["dm-stage-guard<br/>agent/pre-step 上下文守卫"]
+  end
+
+  subgraph runtime["DSH Host 基础运行时 · 全局，不由本模式声明"]
+    direction LR
+    agent["Agent Loop<br/>模型请求 ↔ 工具循环"]
+    session["Session Store<br/>事件日志 / 投影"]
+    cwd["WorkingDirectoryService<br/>会话真实工作区"]
+  end
+
+  state[("工作区 .dm-workflow/<br/>state.json + artifacts/")]
+  workspace["工作区文件<br/>数据 · 脚本 · 模型 · 报告"]
+
+  patch -.->|声明 Preset| preset
+  skillfs -.->|加载规范| assets
+  cmd -->|读取会话目录| cwd
+  cmd -->|初始化 / 读取状态| state
+  cmd -->|agent.followup 发送任务| agent
+  persona -.->|固定行为约束| agent
+  agent -->|进入新步骤时触发| guard
+  guard -.->|只读当前阶段与字段| state
+  shell -->|真实 Python / 统计 / 训练| workspace
+  flowtools -->|读取工件、通过则原子推进| state
+  agent -->|模型输出与工具结果| session
+
+  classDef pkg fill:#eaf2ff,stroke:#5b7fbd,color:#132033;
+  classDef scoped fill:#f1edff,stroke:#8467c7,color:#201535;
+  classDef host fill:#f3f5f8,stroke:#8f9db0,color:#243040;
+  classDef store fill:#fff4de,stroke:#c8953a,color:#3d2c0a;
+  class patch,cmd,assets pkg;
+  class persona,skillfs,shell,flowtools,guard scoped;
+  class agent,session,cwd host;
+  class state,workspace store;
+  style bundle fill:#f8fbff,stroke:#b7c8e3;
+  style preset fill:#fbf9ff,stroke:#cdbfe9;
+  style runtime fill:#fafbfc,stroke:#cbd3dd;

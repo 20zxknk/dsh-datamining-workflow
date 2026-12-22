@@ -120,6 +120,13 @@ pnpm test
 
 The offline suite contains 76 tests across state transitions and validation, command/preset composition, and real Cordis waterfall integration. See [docs/DESIGN.md](docs/DESIGN.md) for responsibilities and trust boundaries.
 
+## Diagrams
+
+- [Mode flow](docs/diagrams/mode-flow.png): preset entry, `/dm-start`, Agent loop, real work, hard acceptance, retry and next-stage loop.
+- [Module map](docs/diagrams/module-map.png): install bundle, preset-scoped plugins, host runtime and persisted workspace state.
+
+Editable Mermaid sources and SVGs live in [docs/diagrams](docs/diagrams/).
+
 ## License
 
 [MIT](LICENSE)

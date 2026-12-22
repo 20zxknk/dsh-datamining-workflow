@@ -120,6 +120,13 @@ pnpm test
 
 离线套件共 76 项测试，覆盖状态推进与字段校验、命令/Preset 组合、真实 Cordis waterfall 集成。职责与信任边界见 [docs/DESIGN.md](docs/DESIGN.md)。
 
+## 图示
+
+- [模式流程图](docs/diagrams/mode-flow.png)：入口、`/dm-start`、Agent Loop、真实计算、硬验收、失败重试与下一阶段闭环。
+- [模式模块图](docs/diagrams/module-map.png)：安装 Bundle、Preset 作用域插件、Host 运行时与工作区持久化状态。
+
+可编辑的 Mermaid 源文件和 SVG 位于 [docs/diagrams](docs/diagrams/)。
+
 ## 许可证
 
 [MIT](LICENSE)
