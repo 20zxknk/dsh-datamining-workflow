@@ -124,6 +124,7 @@ The offline suite contains 76 tests across state transitions and validation, com
 
 - [Mode flow](docs/diagrams/mode-flow.png): preset entry, `/dm-start`, Agent loop, real work, hard acceptance, retry and next-stage loop.
 - [Module map](docs/diagrams/module-map.png): install bundle, preset-scoped plugins, host runtime and persisted workspace state.
+- [Stage contract](docs/diagrams/stage-contract.png): `order = 1…6`, with each stage's inputs, hard acceptance checks and output artifact side by side.
 
 Editable Mermaid sources and SVGs live in [docs/diagrams](docs/diagrams/).
 

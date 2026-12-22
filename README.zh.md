@@ -124,6 +124,7 @@ pnpm test
 
 - [模式流程图](docs/diagrams/mode-flow.png)：入口、`/dm-start`、Agent Loop、真实计算、硬验收、失败重试与下一阶段闭环。
 - [模式模块图](docs/diagrams/module-map.png)：安装 Bundle、Preset 作用域插件、Host 运行时与工作区持久化状态。
+- [六阶段契约图](docs/diagrams/stage-contract.png)：横向对照 `order = 1…6` 每个阶段的输入、硬验收标准和输出工件。
 
 可编辑的 Mermaid 源文件和 SVG 位于 [docs/diagrams](docs/diagrams/)。
 

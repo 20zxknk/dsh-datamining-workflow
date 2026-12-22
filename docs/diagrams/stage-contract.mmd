@@ -1,0 +1,34 @@
+---
+title: 六阶段契约 · 每阶段输入 / 硬验收 / 输出 · order = 1–6
+---
+flowchart LR
+  S1["<b>order = 1 · goal</b><br/><b>业务与目标定义</b><br/>────────────<br/><b>输入</b><br/>业务需求 · 预测单位与时点<br/>可观测范围 · 约束与假设<br/><b>硬验收</b><br/>✓ objective 非空 ≤5000 字符<br/>✓ problemType：classification / regression / clustering<br/>✓ targetColumn 已声明；聚类可空<br/>✓ primaryMetric、successCriteria 非空合法<br/><b>输出</b><br/>01_goal.json<br/><b>提交</b> dm_submit_stage · goal"]
+
+  S2["<b>order = 2 · eda</b><br/><b>数据探查 / EDA</b><br/>────────────<br/><b>输入</b><br/>goal accepted<br/>工作区内的真实数据文件<br/><b>硬验收</b><br/>✓ datasetPath 为存在的相对路径，且未越出工作区<br/>✓ rowCount 整数 ≥2；columnCount 整数 ≥1<br/>✓ targetColumn 非空；聚类可空<br/>✓ missingRate 非空，所有值有限且 0..1<br/>✓ dtypes 或 columns 已记录<br/>✓ leakageCandidates 为字符串数组<br/><b>输出</b><br/>02_eda.json<br/><b>提交</b> dm_submit_stage · eda"]
+
+  S3["<b>order = 3 · preparation</b><br/><b>清洗与特征工程</b><br/>────────────<br/><b>输入</b><br/>goal + eda accepted<br/>真实数据、特征与切分方案<br/><b>硬验收</b><br/>✓ targetColumn；featureCount 整数 ≥1<br/>✓ trainRows、validationRows、rowCount 为正整数，规模自洽<br/>✓ missingStrategy、encoding、scaling 已声明<br/>✓ featureEngineering 为数组<br/>✓ leakageChecks 非空且包含仅训练折拟合声明<br/>✓ fitOnTrainOnly = true<br/>✓ outputDatasetPath 存在且在工作区内<br/><b>输出</b><br/>03_preparation.json<br/><b>提交</b> dm_submit_stage · preparation"]
+
+  S4["<b>order = 4 · modeling</b><br/><b>建模与交叉验证</b><br/>────────────<br/><b>输入</b><br/>preparation accepted<br/>训练/验证切分、特征矩阵与配方<br/><b>硬验收</b><br/>✓ validationStrategy 非空；folds 整数 ≥2<br/>✓ baselineModel 非空；candidateModels 非空且与基线不同<br/>✓ primaryMetric 与 goal 一致<br/>✓ baselineScore、bestScore 有限且合法<br/>✓ bestModel 属于候选；comparison ≥2 且含基线/最优<br/>✓ 最优不劣于基线；trainRows/validationRows 正整数<br/>✓ testSetUsedForTuning = false<br/><b>输出</b><br/>04_modeling.json<br/><b>提交</b> dm_submit_stage · modeling"]
+
+  S5["<b>order = 5 · evaluation</b><br/><b>评估与复核</b><br/>────────────<br/><b>输入</b><br/>modeling accepted · 冻结模型<br/>未用于拟合/调参的最终测试集<br/><b>硬验收</b><br/>✓ testMetrics 含主指标，数值合法<br/>✓ testRows 正整数；基线分合法，比较非空<br/>✓ bestModel 与 modeling 一致<br/>✓ 最终测试分按方向不劣于基线<br/>✓ leakageChecked = true；overfittingReviewed = true<br/>✓ limitations 为非空数组<br/>✓ testSetUsedForTuning = false<br/><b>输出</b><br/>05_evaluation.json<br/><b>提交</b> dm_submit_stage · evaluation"]
+
+  S6["<b>order = 6 · delivery</b><br/><b>交付与复现</b><br/>────────────<br/><b>输入</b><br/>evaluation accepted<br/>报告草稿 · 模型 · 可复现脚本 · 证据<br/><b>硬验收</b><br/>✓ reportPath 非空且为工作区真实文件<br/>✓ artifacts 非空，全部真实存在且在工作区内<br/>✓ 清单包含报告、模型文件、可复现脚本<br/>✓ summary 非空 ≤20000 字符<br/>✓ reproducibility 非空<br/><b>输出</b><br/>06_delivery.json<br/><b>提交</b> dm_submit_stage · delivery<br/>→ status = completed"]
+
+  S1 -->|"accepted"| S2
+  S2 -->|"accepted"| S3
+  S3 -->|"accepted"| S4
+  S4 -->|"accepted"| S5
+  S5 -->|"accepted"| S6
+
+  classDef s1 fill:#eaf2ff,stroke:#5b7fbd,color:#132033;
+  classDef s2 fill:#e7f6f2,stroke:#4a9a8b,color:#12352f;
+  classDef s3 fill:#fff4de,stroke:#c8953a,color:#3d2c0a;
+  classDef s4 fill:#fdecef,stroke:#c26a7d,color:#461724;
+  classDef s5 fill:#f1edff,stroke:#8467c7,color:#201535;
+  classDef s6 fill:#e7f6ee,stroke:#3d9a67,color:#153d25;
+  class S1 s1;
+  class S2 s2;
+  class S3 s3;
+  class S4 s4;
+  class S5 s5;
+  class S6 s6;
